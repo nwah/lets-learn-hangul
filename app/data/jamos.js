@@ -1,4 +1,4 @@
-module.exports = [
+export default [
   {
     jamo: 'ㄱ',
     latin: 'g / k',

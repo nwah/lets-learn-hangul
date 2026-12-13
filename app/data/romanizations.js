@@ -1,4 +1,4 @@
-module.exports = {
+export default {
   'ㄱ': {
     initial: 'g',
     final: 'k',

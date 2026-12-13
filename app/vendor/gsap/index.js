@@ -1,4 +1,4 @@
-require('./TweenLite');
-require('./TimelineLite');
-require('./plugins/CSSPlugin');
-require('./easing/EasePack');
+import './TweenLite';
+import './TimelineLite';
+import './plugins/CSSPlugin';
+import './easing/EasePack';

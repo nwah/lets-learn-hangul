@@ -11,7 +11,7 @@ export function transitionableBranch(com) {
     'componentWillLeave',
     'componentDidEnter',
   ].forEach(method => {
-    if (method in com.prototype) {
+    if (com.prototype && method in com.prototype) {
       branched.prototype[method] = function() {
         return com.prototype[method].apply(this, arguments);
       };

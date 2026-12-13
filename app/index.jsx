@@ -1,6 +1,5 @@
-require('es6-promise').polyfill();
-require('isomorphic-fetch');
-require('./vendor/gsap');
+import './vendor/gsap';
+import './styles/index.scss';
 
 import React from 'react';
 import ReactDOM from 'react-dom';
@@ -14,7 +13,7 @@ import tree from './config/state';
 const routes = createRoutes(tree);
 
 // For debugging
-global.tree = tree;
+window.tree = tree;
 
 // Load saved user data (if there is any)
 loadUser(tree);

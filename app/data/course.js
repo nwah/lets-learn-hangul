@@ -1,4 +1,4 @@
-module.exports = [
+export default [
   {
     level: 1,
     name: "Let’s eat!",

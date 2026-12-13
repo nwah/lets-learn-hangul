@@ -1,4 +1,4 @@
-module.exports = [
+export default [
   {
     word: "김치",
     translation: "kimchi",
