@@ -74,7 +74,8 @@
       }
     }
 
-    .can-hover &:hover {
+    .can-hover &:hover,
+    &.typing {
       transform: scale(1.05);
     }
 
