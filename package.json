@@ -1,6 +1,6 @@
 {
-  "name": "happily-hangul",
-  "version": "0.0.1",
+  "name": "lets-learn-hangul",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "description": "Interactive lessons to learn Hangul in 30 minutes",
