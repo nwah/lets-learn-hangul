@@ -1,7 +1,7 @@
 import React from 'react';
 import classNames from 'classnames';
 import { map, each } from 'lodash';
-import { branch } from 'baobab-react/higher-order';
+import { branch } from '../utils/branch';
 import { getRomanizations } from '../utils';
 import { isMedial } from '../utils/hangul';
 import { getJamoHint } from '../utils/display';
@@ -29,7 +29,7 @@ class RoundPreLearn extends React.Component {
   }
 
   animateLetter() {
-    const circle = this.refs.letter.querySelector('.circle');
+    const circle = this.letter.querySelector('.circle');
     TweenLite.fromTo(circle, 0.45,
       {scale: 0.7},
       {scale: 1, ease: Back.easeOut},
@@ -40,7 +40,7 @@ class RoundPreLearn extends React.Component {
     if (this.hasAnimatedOptions) return;
     this.hasAnimatedOptions = true;
     
-    const options = this.refs.options.querySelectorAll('.round__prelearn__option');
+    const options = this.options.querySelectorAll('.round__prelearn__option');
     const tl = new TimelineLite();
     each(options, (option, i) =>
       tl.from(option, 0.3, {scale: 0.5}, i * 0.15)
@@ -56,13 +56,13 @@ class RoundPreLearn extends React.Component {
       <div className={classNames('round__prelearn', {
         'show-correct': showCorrect,
       })}>
-        <div className='round__prelearn__jamo' ref='letter'>
+        <div className='round__prelearn__jamo' ref={el => this.letter = el}>
           <Circle r={245} />
           <label>New Letter</label>
           <BigJamo jamo={current} shapes={shapes} />
         </div>
 
-        <div className='round__prelearn__options' ref='options'>
+        <div className='round__prelearn__options' ref={el => this.options = el}>
           <p>What sound does this letter make?</p>
           {map(options, jamo =>
             <button

@@ -1,5 +1,4 @@
 import React from 'react';
-import { findDOMNode } from 'react-dom';
 import { Link } from 'react-router';
 import { isMedial } from '../utils/hangul';
 import { getJamoHint, getShapeID, isVertical } from '../utils/display';
@@ -10,33 +9,29 @@ import BigJamo from './BigJamo';
 import SoundButton from './SoundButton';
 
 class RoundLetter extends React.Component {
-  componentWillEnter(cb) {
-    const circle = findDOMNode(this).querySelector('.round__letter__circle');
-    TweenLite.from(circle, 0.45,
-      {width: '7rem', height: '7rem', onComplete: cb, ease: Back.easeOut},
-    );
-  }
-
-  componentWillAppear(cb) {
-    const circle = findDOMNode(this).querySelector('.round__letter__circle');
-    TweenLite.from(circle, 0.45,
-      {width: '7rem', height: '7rem', onComplete: cb, ease: Back.easeOut},
-    );
-  }
-
   componentDidMount() {
+    const circle = this.el && this.el.querySelector('.round__letter__circle');
+    if (circle) {
+      TweenLite.from(circle, 0.45,
+        {width: '7rem', height: '7rem', ease: Back.easeOut},
+      );
+    }
     this.playSound();
   }
 
   componentDidUpdate(prev) {
-    if (prev.params.letter !== this.props.params.letter) {
+    // Also play once the letter data arrives, when the page is loaded directly.
+    if (prev.params.letter !== this.props.params.letter || !prev.jamos || !prev.round) {
       this.playSound();
     }
   }
 
   playSound() {
     let {params, round, jamos} = this.props;
+    if (!round || !jamos || this.playedFor === params.letter) return;
     let jamo = round.jamo[params.letter] || round.jamo[0];
+    if (!jamos[jamo]) return;
+    this.playedFor = params.letter;
     play(jamos[jamo].audio.url);
   }
 
@@ -53,7 +48,7 @@ class RoundLetter extends React.Component {
     let {description, latin, memory, audio} = jamos[jamo];
 
     return (
-      <div className="round__letter" data-shape={getShapeID(jamo)}>
+      <div className="round__letter" data-shape={getShapeID(jamo)} ref={el => this.el = el}>
         <Circle r="464" className="round__letter__circle" />
 
         <label>New Letter</label>

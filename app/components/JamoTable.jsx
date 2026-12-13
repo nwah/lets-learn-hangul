@@ -1,7 +1,7 @@
 import React from 'react';
 import { each, map, includes } from 'lodash';
 import classNames from 'classnames';
-import { branch } from 'baobab-react/higher-order';
+import { branch } from '../utils/branch';
 import { isMedial } from '../utils/hangul';
 import { getJamoHint } from '../utils/display';
 import { play } from '../sound';

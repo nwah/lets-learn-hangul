@@ -1,6 +1,6 @@
 import { isEmpty } from 'lodash';
-import React from 'react';
-import { Route, IndexRoute } from 'react-router';
+import React, { useEffect } from 'react';
+import { Navigate, useLocation, useOutletContext, useParams } from 'react-router';
 
 import {
   loadCourse,
@@ -39,14 +39,14 @@ import Credits from '../components/Credits';
 
 export function createRoutes(tree) {
 
-  function onEnterApp({params}) {
+  function loadApp() {
     if (isEmpty(tree.get('levels'))) {
       loadCourse(tree);
       loadGeometric(tree);
     }
   }
 
-  function onEnterLevel({params}) {
+  function loadEverything() {
     if (isEmpty(tree.get('shapes'))) {
       loadCourse(tree);
       loadWords(tree);
@@ -56,53 +56,77 @@ export function createRoutes(tree) {
     }
   }
 
-  function onEnterRound({params}) {
-  }
-
-  function onEnterRoundLearn({params}, replace) {
+  function hasActiveSession() {
     let session = tree.get('session');
-    if (!session || !session.active) {
-      replace(`/level/${params.level}/round/${params.round}`);
-    }
+    return !!(session && session.active);
   }
 
-  function onEnterCompleted({params}) {
-    if (isEmpty(tree.get('shapes'))) {
-      loadCourse(tree);
-      loadWords(tree);
-      loadShapes(tree);
-      loadJamos(tree);
-      loadGeometric(tree);
+  // Route components get `params` and `location` as props, plus whatever
+  // props their parent layout passes down through its <Outlet>.
+  // `onEnter` runs when the route is entered; `guard` may return a path to
+  // redirect to instead of rendering.
+  function route(Component, { onEnter, guard } = {}) {
+    function RouteElement() {
+      const params = useParams();
+      const location = useLocation();
+      const inherited = useOutletContext();
+
+      useEffect(() => {
+        if (onEnter) onEnter(params);
+      }, []);
+
+      const redirect = guard && guard(params);
+      if (redirect) return <Navigate to={redirect} replace />;
+
+      return <Component {...inherited} params={params} location={location} />;
     }
+    RouteElement.displayName = `Route(${Component.displayName || Component.name})`;
+    return <RouteElement />;
   }
 
-  return (
-    <Route path="/" component={App} onEnter={onEnterApp}>      
-      <IndexRoute component={Landing} />
+  const requireSession = ({ level, round }) =>
+    !hasActiveSession() && `/level/${level}/round/${round}`;
 
-      <Route path="/return" component={ReturnVisit} />
+  return [
+    {
+      path: '/',
+      element: route(App, { onEnter: loadApp }),
+      children: [
+        { index: true, element: route(Landing) },
+        { path: 'return', element: route(ReturnVisit) },
 
-      <Route path="/level/:level(/intro/:levelIntro)" component={Level} onEnter={onEnterLevel} >
-        <IndexRoute component={LevelIntro} />
+        {
+          path: 'level/:level',
+          element: route(Level, { onEnter: loadEverything }),
+          children: [
+            { index: true, element: route(LevelIntro) },
+            { path: 'intro/:levelIntro', element: route(LevelIntro) },
 
-        <Route path="round/:round(/intro/:roundIntro)" component={Round} onEnter={onEnterRound}>
-          <IndexRoute component={RoundIntro} />
-          <Route path="letters(/:letters)" component={RoundLetters} />
-          <Route path="letter(/:letter)" component={RoundLetter} />
-          <Route path="headword(/:headword)" component={RoundHeadword} />
-          <Route path="pre" component={RoundPreLearn} />
-          <Route path="ready" component={RoundReady} />
-          <Route path="learn" component={RoundLearn} onEnter={onEnterRoundLearn} />
-          <Route path="complete(/:roundComplete)" component={RoundComplete} />
-        </Route>
+            {
+              path: 'round/:round',
+              element: route(Round),
+              children: [
+                { index: true, element: route(RoundIntro) },
+                { path: 'intro/:roundIntro?', element: route(RoundIntro) },
+                { path: 'letters/:letters?', element: route(RoundLetters) },
+                { path: 'letter/:letter?', element: route(RoundLetter) },
+                { path: 'headword/:headword?', element: route(RoundHeadword) },
+                { path: 'pre', element: route(RoundPreLearn) },
+                { path: 'ready', element: route(RoundReady) },
+                { path: 'learn', element: route(RoundLearn, { guard: requireSession }) },
+                { path: 'complete/:roundComplete?', element: route(RoundComplete) },
+              ],
+            },
 
-        <Route path="complete(/:levelComplete)" component={LevelComplete} />
-      </Route>
+            { path: 'complete/:levelComplete?', element: route(LevelComplete) },
+          ],
+        },
 
-      <Route path="/learnedemall" component={LearnedEmAll} onEnter={onEnterCompleted} />
-      <Route path="/learnedeverything" component={LearnedEverything} onEnter={onEnterCompleted} />
-      <Route path="/nowwhat" component={NowWhat} />
-      <Route path="/credits" component={Credits} />
-    </Route>
-  );
+        { path: 'learnedemall', element: route(LearnedEmAll, { onEnter: loadEverything }) },
+        { path: 'learnedeverything', element: route(LearnedEverything, { onEnter: loadEverything }) },
+        { path: 'nowwhat', element: route(NowWhat) },
+        { path: 'credits', element: route(Credits) },
+      ],
+    },
+  ];
 }

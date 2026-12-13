@@ -1,23 +1,23 @@
 import React from 'react';
-import { findDOMNode } from 'react-dom';
 import { Link } from 'react-router';
-import { transitionableBranch } from '../utils/animation';
-import Markdown from 'react-remarkable';
+import { branch } from '../utils/branch';
+import Markdown from './Markdown';
 import Circle from './Circle';
+import { AppearContext } from './TransitionGroup';
 import { startSession } from '../actions/session';
 
-class RoundReady extends React.Component {
-  componentWillEnter(cb) {
-    const circle = findDOMNode(this).querySelector('.round__ready__circle');
-    TweenLite.from(circle, 0.3,
-      {width: '7rem', height: '7rem', onComplete: cb, ease: Back.easeOut},
-    );
-  }
+// Rendered with Remarkable's defaults (no inline HTML, no line breaks).
+const plainMarkdown = {html: false, breaks: false};
 
-  componentWillAppear(cb) {
-    const circle = findDOMNode(this).querySelector('.round__ready__circle');
-    TweenLite.from(circle, 0.6,
-      {width: '7rem', height: '7rem', onComplete: cb, ease: Back.easeOut},
+class RoundReady extends React.Component {
+  static contextType = AppearContext;
+
+  componentDidMount() {
+    // Slower when the page first loads than when navigating here.
+    const appearing = this.context;
+    const circle = this.el.querySelector('.round__ready__circle');
+    TweenLite.from(circle, appearing ? 0.6 : 0.3,
+      {width: '7rem', height: '7rem', ease: Back.easeOut},
     );
   }
 
@@ -26,7 +26,7 @@ class RoundReady extends React.Component {
     let headword = (round.text.word || []).length - 1;
 
     return (
-      <div className="round__ready">
+      <div className="round__ready" ref={el => this.el = el}>
         <Circle className="round__ready__circle" r="128" />
 
         <div className="bubble bubble--blue round__ready__round">
@@ -39,7 +39,7 @@ class RoundReady extends React.Component {
         <div className="round__ready__inner">
           <h3>Ready?</h3>
           { round.text.start ? (
-            <Markdown source={round.text.start[0]} />
+            <Markdown source={round.text.start[0]} options={plainMarkdown} />
           ) : (
             <p>Ready to learn this round's words?</p>
           )}
@@ -64,6 +64,6 @@ class RoundReady extends React.Component {
   }
 }
 
-export default transitionableBranch(RoundReady, {
+export default branch(RoundReady, {
   actions: { startSession }
 });

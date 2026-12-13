@@ -2,7 +2,7 @@ import React from 'react';
 import { map, sample, random } from 'lodash';
 import { isMedial } from '../utils/hangul';
 import { mapping } from '../utils/display';
-import { branch } from 'baobab-react/higher-order';
+import { branch } from '../utils/branch';
 
 const ns = 'http://www.w3.org/2000/svg';
 const width = 1280;
@@ -55,7 +55,7 @@ class Confetti extends React.Component {
           + `<path d="M0,0l0,0" fill="transparent" />`
         + '</svg>'
       );
-      this.refs.container.appendChild(div);
+      this.container.appendChild(div);
       this.bits.push(div);
       this.paths[i] = div.querySelector('path');
     }
@@ -84,7 +84,7 @@ class Confetti extends React.Component {
 
   componentWillUnmount() {
     clearInterval(this.timer);
-    this.refs.container.innerHTML = '';
+    this.container.innerHTML = '';
     this.running = false;
   }
 
@@ -93,7 +93,7 @@ class Confetti extends React.Component {
 
     return (
       <div className="confetti">
-        <div className="confetti__container" ref="container" />
+        <div className="confetti__container" ref={el => this.container = el} />
       </div>
     );
   }

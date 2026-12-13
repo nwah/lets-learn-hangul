@@ -1,26 +1,26 @@
 import React from 'react';
-import Markdown from 'react-remarkable';
-import { findDOMNode } from 'react-dom';
+import Markdown from './Markdown';
 import {Link} from 'react-router';
 import Circle from './Circle';
+import { AppearContext } from './TransitionGroup';
+
+// Rendered with Remarkable's defaults (no inline HTML, no line breaks).
+const plainMarkdown = {html: false, breaks: false};
 
 class RoundIntro extends React.Component {
-  componentWillEnter(cb) {
-    const circle = findDOMNode(this).querySelector('.round__intro__circle');
-    TweenLite.from(circle, 0.3,
-      {width: '7rem', height: '7rem', onComplete: cb, ease: Back.easeOut},
-    );
-  }
+  static contextType = AppearContext;
 
-  componentWillAppear(cb) {
-    const circle = findDOMNode(this).querySelector('.round__intro__circle');
-    TweenLite.from(circle, 0.6,
-      {width: '7rem', height: '7rem', onComplete: cb, ease: Back.easeOut},
+  componentDidMount() {
+    // Slower when the page first loads than when navigating here.
+    const appearing = this.context;
+    const circle = this.el.querySelector('.round__intro__circle');
+    TweenLite.from(circle, appearing ? 0.6 : 0.3,
+      {width: '7rem', height: '7rem', ease: Back.easeOut},
     );
   }
 
   // componentWillLeave(cb) {
-  //   const circle = findDOMNode(this).querySelector('.round__intro__circle');
+  //   const circle = this.el.querySelector('.round__intro__circle');
   //   TweenLite.to(circle, 0.3,
   //     {width: '4rem', height: '4rem', onComplete: cb, ease: Back.easeIn},
   //   );
@@ -43,7 +43,7 @@ class RoundIntro extends React.Component {
     );
 
     return (
-      <div className="round__intro">
+      <div className="round__intro" ref={el => this.el = el}>
         <Circle className="round__intro__circle" r="128" />
 
         <div className="bubble bubble--blue round__intro__round">
@@ -54,7 +54,7 @@ class RoundIntro extends React.Component {
         </label>
 
         <div className="round__intro__inner">
-          <Markdown source={text} />
+          <Markdown source={text} options={plainMarkdown} />
         </div>
 
         <div className="round__intro__buttons back-forward-buttons">

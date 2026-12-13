@@ -1,7 +1,6 @@
 import React from 'react';
 import classNames from 'classnames';
-import { branch } from 'baobab-react/higher-order';
-import Markdown from 'react-remarkable';
+import { branch } from '../utils/branch';
 import { getRomanizations } from '../utils';
 import { continueSession, handlePeek } from '../actions/session';
 import { dismissHint } from '../actions/user';
@@ -95,8 +94,7 @@ class RoundLearn extends React.Component {
         <div
           className={classNames("round__learn__entry", {
             'correct': showCorrect,
-          })}
-          ref="entry">
+          })}>
           <Circle />
           { showCorrect
             ? <label className="correct">Correct!</label>

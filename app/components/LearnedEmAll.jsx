@@ -1,16 +1,13 @@
 import React from 'react';
-import { findDOMNode } from 'react-dom';
 import { each } from 'lodash';
-import Markdown from 'react-remarkable';
 import { Link } from 'react-router';
-import { branch } from 'baobab-react/higher-order';
 import Circle from './Circle';
 import Confetti from './Confetti';
 import Congratulations from './Congratulations';
 
-function animateIn(cb) {
-  const circles = findDOMNode(this).querySelectorAll('.learned-em-all .circle');
-  const tl = new TimelineLite({onComplete: cb});
+function animateIn(el) {
+  const circles = el.querySelectorAll('.learned-em-all .circle');
+  const tl = new TimelineLite();
   each(circles, (circle, i) => {
     tl.fromTo(circle, 0.4,
       {scale: 0},
@@ -22,18 +19,14 @@ function animateIn(cb) {
 }
 
 class LearnedEmAll extends React.Component {
-  componentWillEnter(cb) {
-    return animateIn.call(this, cb);
-  }
-
-  componentWillAppear(cb) {
-    return animateIn.call(this, cb);
+  componentDidMount() {
+    animateIn(this.el);
   }
 
   render() {
     let {params} = this.props;
     return (
-      <div className="learned-em-all">
+      <div className="learned-em-all" ref={el => this.el = el}>
         <Confetti />
 
         <div className="learned-em-all__title">

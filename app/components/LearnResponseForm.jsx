@@ -1,17 +1,17 @@
 import React from 'react';
 import classNames from 'classnames';
 import { map } from 'lodash';
-import { branch } from 'baobab-react/higher-order';
+import { branch } from '../utils/branch';
 import { updateResponse, submitResponse } from '../actions/session';
 import { getRomanizations } from '../utils';
 
 class LearnResponseForm extends React.Component {
   componentDidMount() {
-    setTimeout(() => this.refs.input.focus(), 10);
+    setTimeout(() => this.input && this.input.focus(), 10);
   }
 
   blur() {
-    this.refs.input.blur();
+    this.input.blur();
     setTimeout(() => {
       document.querySelector('.round__learn__entry .button--forward').focus();
     }, 30);
@@ -31,7 +31,7 @@ class LearnResponseForm extends React.Component {
         }}
       >
         <input type="text"
-          ref="input"
+          ref={el => this.input = el}
           className={classNames("fat-input", {
             correct: !!showCorrect,
           })}

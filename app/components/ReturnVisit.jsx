@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router';
-import { branch } from 'baobab-react/higher-order';
+import { branch } from '../utils/branch';
 import LandingBrushTitle from './LandingBrushTitle';
 
 const ReturnVisit = ({latest = '', levels = {}}) => {

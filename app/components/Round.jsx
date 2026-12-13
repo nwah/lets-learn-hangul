@@ -1,8 +1,9 @@
 import React from 'react';
-import { transitionableBranch } from '../utils/animation';
-import TransitionGroup from 'react-addons-transition-group';
+import { Outlet } from 'react-router';
+import { branch } from '../utils/branch';
+import TransitionGroup from './TransitionGroup';
 
-const Round = ({location, params, children, level, round, shapes, jamos, words}) => {
+const Round = ({location, level, round, shapes, jamos, words}) => {
   let match = /\/round\/(\d+)(\/?[^\/\?]*|)/.exec(location.pathname);
   let key = `${match[1]}${match[2] || '/intro'}`;
 
@@ -12,13 +13,13 @@ const Round = ({location, params, children, level, round, shapes, jamos, words})
     !round ? <noscript /> :
     <div className="round">
       <TransitionGroup>
-        {React.cloneElement(children, {level, round, shapes, jamos, words, key})}
+        <Outlet key={key} context={{level, round, shapes, jamos, words}} />
       </TransitionGroup>
     </div>
   );
 };
 
-export default transitionableBranch(Round, {
+export default branch(Round, {
   cursors({params}) {
     let {level, round} = params;
     return {

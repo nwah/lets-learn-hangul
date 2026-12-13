@@ -1,22 +1,12 @@
 import React from 'react';
-import { findDOMNode } from 'react-dom';
-import Markdown from 'react-remarkable';
 import { Link } from 'react-router';
-import { branch } from 'baobab-react/higher-order';
 import Circle from './Circle';
 
 class LevelComplete extends React.Component {
-  componentWillEnter(cb) {
-    const circle = findDOMNode(this).querySelector('.level__complete__circle');
+  componentDidMount() {
+    const circle = this.el.querySelector('.level__complete__circle');
     TweenLite.from(circle, 0.6,
-      {width: '7rem', height: '7rem', onComplete: cb, ease: Back.easeOut},
-    );
-  }
-
-  componentWillAppear(cb) {
-    const circle = findDOMNode(this).querySelector('.level__complete__circle');
-    TweenLite.from(circle, 0.6,
-      {width: '7rem', height: '7rem', onComplete: cb, ease: Back.easeOut},
+      {width: '7rem', height: '7rem', ease: Back.easeOut},
     );
   }
 
@@ -30,7 +20,7 @@ class LevelComplete extends React.Component {
     ;
 
     return (
-      <div className="level__complete">
+      <div className="level__complete" ref={el => this.el = el}>
         <Circle className="level__complete__circle" r="128" />
 
         <div className="level__complete__inner">

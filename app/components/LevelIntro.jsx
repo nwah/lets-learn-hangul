@@ -1,26 +1,18 @@
 import React from 'react';
-import { findDOMNode } from 'react-dom';
 import Markdown from './Markdown';
 import { Link } from 'react-router';
 import Circle from './Circle';
 
 class LevelIntro extends React.Component {
-  componentWillEnter(cb) {
-    const circle = findDOMNode(this).querySelector('.level__intro__circle');
+  componentDidMount() {
+    const circle = this.el.querySelector('.level__intro__circle');
     TweenLite.from(circle, 0.6,
-      {width: '7rem', height: '7rem', onComplete: cb, ease: Back.easeOut},
-    );
-  }
-
-  componentWillAppear(cb) {
-    const circle = findDOMNode(this).querySelector('.level__intro__circle');
-    TweenLite.from(circle, 0.6,
-      {width: '7rem', height: '7rem', onComplete: cb, ease: Back.easeOut},
+      {width: '7rem', height: '7rem', ease: Back.easeOut},
     );
   }
 
   // componentWillLeave(cb) {
-  //   const circle = findDOMNode(this).querySelector('.level__intro__circle');
+  //   const circle = this.el.querySelector('.level__intro__circle');
   //   TweenLite.to(circle, 0.3,
   //     {width: '4rem', height: '4rem', onComplete: cb, ease: Back.easeIn},
   //   );
@@ -35,7 +27,7 @@ class LevelIntro extends React.Component {
     let hasMoreText = next < slides.length;
 
     return (
-      <div className="level__intro">
+      <div className="level__intro" ref={el => this.el = el}>
         {false && <Calligraphy />}
 
         <Circle className="level__intro__circle" />

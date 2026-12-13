@@ -1,5 +1,5 @@
 import React from 'react';
-import { branch } from 'baobab-react/higher-order';
+import { branch } from '../utils/branch';
 import { toggleIndex } from '../actions/navigation';
 import SmallWord from './SmallWord';
 

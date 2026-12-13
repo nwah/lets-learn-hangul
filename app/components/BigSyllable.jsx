@@ -12,6 +12,8 @@ class BigSyllable extends React.Component {
     clickable: true,
   };
 
+  jamoEls = [];
+
   state = {
     hinted: {},
     hovering: {},
@@ -52,7 +54,7 @@ class BigSyllable extends React.Component {
     let centers = {};
 
     jamos.forEach((jamo, i) => {
-      let bbox = this.refs[`jamo-${i}`].getBBox();
+      let bbox = this.jamoEls[i].getBBox();
       centers[i] = {
         x: clamp(bbox.x + bbox.width / 2, min, max),
         y: clamp(bbox.y + bbox.height / 2, min, max)
@@ -72,7 +74,7 @@ class BigSyllable extends React.Component {
             d={shapes[id] || ''}
             fill={hinted[i] ? 'transparent' : colors[i]}
             opacity={hovering[i] ? 0.5 : 1}
-            ref={`jamo-${i}`}
+            ref={el => this.jamoEls[i] = el}
             key={i} />
         )}
       </g>

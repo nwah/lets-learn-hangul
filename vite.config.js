@@ -109,9 +109,5 @@ export default defineConfig({
   css: {
     postcss: { plugins: [autoprefixer()] },
   },
-  oxc: {
-    // React 15 has no automatic JSX runtime.
-    jsx: { runtime: 'classic' },
-  },
   plugins: [staticData(), staticPages()],
 });

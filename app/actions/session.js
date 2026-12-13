@@ -1,5 +1,5 @@
 import { reduce, get, mapKeys } from 'lodash';
-import { browserHistory } from 'react-router';
+import { navigate } from '../config/navigation';
 import { checkRomanization } from '../utils/validation';
 import { setLatest, recordEvent, dismissHint } from './user';
 import { playEffect, play, preload } from '../sound';
@@ -30,7 +30,7 @@ export function startSession(tree, level, round) {
   });
 
   // TODO: Should this live in the action?
-  browserHistory.push(`/level/${level.level}/round/${round.round}/learn`);
+  navigate(`/level/${level.level}/round/${round.round}/learn`);
 
   let sounds = reduce(words, (arr, w) => {
     let word = tree.get('words', w);
@@ -161,5 +161,5 @@ export function completeSession(tree) {
 
   setLatest(tree, level.level, round.round);
   recordEvent(tree, 'session-complete', {round: `${level.level}.${round.round}`});
-  browserHistory.push(`/level/${level.level}/round/${round.round}/complete`);
+  navigate(`/level/${level.level}/round/${round.round}/complete`);
 }

@@ -1,11 +1,10 @@
 import React from 'react';
-import { findDOMNode } from 'react-dom';
 import { map, each, flatten, fromPairs, filter } from 'lodash';
 import { Link } from 'react-router';
-import { branch } from 'baobab-react/higher-order';
+import { branch } from '../utils/branch';
 import { isMedial } from '../utils/hangul';
 import { getJamoHint, formatSeconds } from '../utils/display';
-import TransitionGroup from 'react-addons-transition-group';
+import TransitionGroup from './TransitionGroup';
 import BigJamo from './BigJamo';
 import JamoTable from './JamoTable';
 import Circle from './Circle';
@@ -61,9 +60,9 @@ const RoundComplete = ({level, round, rounds, nextRound, newJamos = [], params, 
   );
 }
 
-function summaryAnimateIn(cb) {
-  const circles = findDOMNode(this).querySelectorAll('.round__complete .circle');
-  const tl = new TimelineLite({onComplete: cb});
+function summaryAnimateIn(el) {
+  const circles = el.querySelectorAll('.round__complete .circle');
+  const tl = new TimelineLite();
   each(circles, (circle, i) => {
     tl.fromTo(circle, 0.4,
       {scale: 0},
@@ -75,12 +74,8 @@ function summaryAnimateIn(cb) {
 }
 
 class Summary extends React.Component {
-  componentWillEnter(cb) {
-    return summaryAnimateIn.call(this, cb);
-  }
-
-  componentWillAppear(cb) {
-    return summaryAnimateIn.call(this, cb);
+  componentDidMount() {
+    summaryAnimateIn(this.el);
   }
 
   render() {
@@ -89,7 +84,7 @@ class Summary extends React.Component {
     let elapsed = Math.round((session.completed - session.started) / 1000);
 
     return (
-      <div className="round__complete">
+      <div className="round__complete" ref={el => this.el = el}>
         <div className="round__complete__title">
           <Circle r="298" />
           <img className="calligraphy" width="230" height="230" src="/images/calligraphy/round-complete.svg" />
@@ -141,9 +136,9 @@ class Summary extends React.Component {
   }
 }
 
-function reviewAnimateIn(cb) {
-  const letters = findDOMNode(this).querySelectorAll('.round__complete__review__jamo');
-  const tl = new TimelineLite({onComplete: cb});
+function reviewAnimateIn(el) {
+  const letters = el.querySelectorAll('.round__complete__review__jamo');
+  const tl = new TimelineLite();
   each(letters, (letter, i) => {
     const circle = letter.querySelector('.circle');
     const jamo = letter.querySelector('.big-jamo');
@@ -162,18 +157,14 @@ function reviewAnimateIn(cb) {
 }
 
 class Review extends React.Component {
-  componentWillEnter(cb) {
-    return reviewAnimateIn.call(this, cb);
-  }
-
-  componentDidMount(cb) {
-    return reviewAnimateIn.call(this, cb);
+  componentDidMount() {
+    reviewAnimateIn(this.el);
   }
 
   render() {
     let {round, shapes} = this.props;
     return (
-      <div className="round__complete__review">
+      <div className="round__complete__review" ref={el => this.el = el}>
         {round.jamo.map((jamo, i) => (
           <div className="round__complete__review__jamo" key={jamo}>
             <Circle r="137" />

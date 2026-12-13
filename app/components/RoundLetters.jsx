@@ -3,16 +3,15 @@ import { each } from 'lodash';
 import { Link } from 'react-router';
 import { isMedial } from '../utils/hangul';
 import { getJamoHint } from '../utils/display';
-import { findDOMNode } from 'react-dom';
 import Circle from './Circle';
 import Markdown from './Markdown';
 import BigJamo from './BigJamo';
 
 const defaultText = 'New letters for this round…';
 
-function animateIn(cb) {
-  const letters = findDOMNode(this).querySelectorAll('.round__letters__jamo');
-  const tl = new TimelineLite({onComplete: cb});
+function animateIn(el) {
+  const letters = el.querySelectorAll('.round__letters__jamo');
+  const tl = new TimelineLite();
   each(letters, (letter, i) => {
     const circle = letter.querySelector('.circle');
     const jamo = letter.querySelector('.big-jamo');
@@ -31,12 +30,8 @@ function animateIn(cb) {
 }
 
 class RoundLetters extends React.Component {
-  componentWillEnter(cb) {
-    return animateIn.call(this, cb);
-  }
-
-  componentWillAppear(cb) {
-    return animateIn.call(this, cb);
+  componentDidMount() {
+    animateIn(this.el);
   }
 
   render() {
@@ -46,7 +41,7 @@ class RoundLetters extends React.Component {
     let slide = round.text.intro.length - 1;
 
     return (
-      <div className="round__letters">
+      <div className="round__letters" ref={el => this.el = el}>
         <div className="round__letters__text">
           <Markdown source={text} />
         </div>

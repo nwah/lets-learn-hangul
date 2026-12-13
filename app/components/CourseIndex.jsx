@@ -1,7 +1,7 @@
 import React from 'react';
 import { map } from 'lodash';
 import { Link } from 'react-router';
-import { branch } from 'baobab-react/higher-order';
+import { branch } from '../utils/branch';
 import classNames from 'classnames';
 import { hideIndex } from '../actions/navigation';
 

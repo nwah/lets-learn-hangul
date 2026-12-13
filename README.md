@@ -5,7 +5,7 @@ The site is fully static: it's built with [Vite](https://vite.dev) into `dist/`,
 which can be uploaded to any static host.
 
 ### Developing locally
-- Use Node 20.19+.
+- Use Node 22.22+.
 - `npm install`
 - `npm run dev` to run the dev server with live reload.
 

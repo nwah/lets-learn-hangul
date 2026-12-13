@@ -1,22 +1,13 @@
 import React from 'react';
-import { findDOMNode } from 'react-dom';
 import { Link } from 'react-router';
-import { transitionableBranch } from '../utils/animation';
+import { branch } from '../utils/branch';
 import { startHistory } from '../actions/user';
 import LandingBrushTitle from './LandingBrushTitle';
 
 class Landing extends React.Component {
-  componentWillEnter(cb) {
-    const circle = findDOMNode(this).querySelector('.landing__circle');
-    TweenLite.from(circle, 0.6,
-      {width: '7rem', height: '7rem', onComplete: cb, ease: Back.easeOut},
-    );
-  }
-
-  componentWillAppear(cb) {
-    const circle = findDOMNode(this).querySelector('.landing__circle');
-    TweenLite.from(circle, 0.6,
-      {width: '7rem', height: '7rem', onComplete: cb, ease: Back.easeOut},
+  componentDidMount() {
+    TweenLite.from(this.circle, 0.6,
+      {width: '7rem', height: '7rem', ease: Back.easeOut},
     );
   }
 
@@ -25,7 +16,7 @@ class Landing extends React.Component {
 
     return (
       <div className="landing">
-        <div className="landing__circle" ref="circle" />
+        <div className="landing__circle" ref={el => this.circle = el} />
         <LandingBrushTitle className="landing__brush-title" />
 
         <div className="landing__inner">
@@ -45,7 +36,7 @@ class Landing extends React.Component {
   }
 }
 
-export default transitionableBranch(Landing, {
+export default branch(Landing, {
   cursors: {
     latest: ['user', 'latest'],
   },

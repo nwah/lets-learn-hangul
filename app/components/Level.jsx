@@ -1,13 +1,14 @@
 import React from 'react';
-import { branch } from 'baobab-react/higher-order';
+import { Outlet } from 'react-router';
+import { branch } from '../utils/branch';
 import classNames from 'classnames';
 import YouAreHere from './YouAreHere';
 import Logo from './Logo';
-import TransitionGroup from 'react-addons-transition-group';
+import TransitionGroup from './TransitionGroup';
 
 class Level extends React.Component {
   render() {
-    let {children, params, location, level, levels} = this.props;
+    let {params, location, level, levels} = this.props;
     if (!level) return <noscript />;
 
     let match = /^\/level\/(\d+)(\/?[^\/\?]*|)/.exec(location.pathname);
@@ -22,7 +23,7 @@ class Level extends React.Component {
           <Logo />
           <YouAreHere params={params} />
           <TransitionGroup>
-            {React.cloneElement(children, {key, levels, level, params})}
+            <Outlet key={key} context={{levels, level}} />
           </TransitionGroup>
         </div>
       </div>

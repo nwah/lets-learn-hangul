@@ -15,7 +15,7 @@ const GeometricJamo = ({geometric, jamo, className, style, fill = true, size = 6
       d={geometric[mapping[jamo]] || ''}
       vectorEffect="non-scaling-stroke"
       fill={fill ? (isMedial(jamo) ? blue : red) : 'transparent'}
-      stroke={!fill ? (isMedial(jamo) ? blue : red) : false} />
+      stroke={!fill ? (isMedial(jamo) ? blue : red) : undefined} />
   </svg>
 );
 

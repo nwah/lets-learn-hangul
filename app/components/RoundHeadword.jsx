@@ -1,29 +1,26 @@
 import React from 'react';
-import { findDOMNode } from 'react-dom';
-import Markdown from 'react-remarkable';
+import Markdown from './Markdown';
 import { Link } from 'react-router';
 import classNames from 'classnames';
 import { getRomanizations } from '../utils';
 import Circle from './Circle';
 import BigSyllable from './BigSyllable';
 
-function animateIn(cb) {
-  const el = findDOMNode(this);
+function animateIn(el) {
   const wordCircle = el.querySelectorAll('.round__headword__word .circle');
   const contentCircle = el.querySelectorAll('.round__headword__content .circle');
-  const tl = new TimelineLite({onComplete: cb});
+  const tl = new TimelineLite();
   tl.fromTo(wordCircle, 0.4, {scale: 0}, {scale: 1, ease: Back.easeOut});
   tl.fromTo(contentCircle, 0.3, {scale: 0}, {scale: 1, ease: Back.easeOut}, 0.1);
   tl.play();
 }
 
-class RoundHeadword extends React.Component {
-  componentWillEnter(cb) {
-    animateIn.call(this, cb);
-  }
+// Rendered with Remarkable's defaults (no inline HTML, no line breaks).
+const plainMarkdown = {html: false, breaks: false};
 
-  componentWillAppear(cb) {
-    animateIn.call(this, cb);
+class RoundHeadword extends React.Component {
+  componentDidMount() {
+    animateIn(this.el);
   }
 
   render() {
@@ -48,7 +45,7 @@ class RoundHeadword extends React.Component {
     return (
       <div className={classNames("round__headword", {
         'one-syllable': syllables.length === 1,
-      })}>
+      })} ref={el => this.el = el}>
         <div className="round__headword__word">
           <Circle />
           <label>Round Keyword</label>
@@ -67,7 +64,7 @@ class RoundHeadword extends React.Component {
         <div className="round__headword__content">
           <Circle />
           <div className="round__headword__content__inner">
-            <Markdown source={text} />
+            <Markdown source={text} options={plainMarkdown} />
           </div>
 
           <div className="round__headword__content__buttons back-forward-buttons">

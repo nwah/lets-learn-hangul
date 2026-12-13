@@ -1,10 +1,8 @@
 import React from 'react';
-import { findDOMNode } from 'react-dom';
 import { map, flatten, filter } from 'lodash';
 import BezierEasing from 'bezier-easing';
-import Markdown from 'react-remarkable';
 import { Link } from 'react-router';
-import { branch } from 'baobab-react/higher-order';
+import { branch } from '../utils/branch';
 import Circle from './Circle';
 import MissionComplete from './MissionComplete';
 import BigWord from './BigWord';
@@ -12,11 +10,11 @@ import GeometricJamo from './GeometricJamo';
 
 const ease = BezierEasing(0.4, 0, 0.4, 1);
 
-function animateIn(cb = () => {}) {
-  const circle = findDOMNode(this).querySelector('.learned-everything__intro .circle');
+function animateIn(el) {
+  const circle = el.querySelector('.learned-everything__intro .circle');
   TweenLite.fromTo(circle, 0.3,
     {scale: .5},
-    {scale: 1, onComplete: cb, ease: Back.easeOut},
+    {scale: 1, ease: Back.easeOut},
   );
 }
 
@@ -96,7 +94,7 @@ class LearnedEverything extends React.Component {
   };
 
   componentDidMount() {
-    return animateIn.call(this);
+    animateIn(this.el);
   }
 
   render() {
@@ -104,7 +102,7 @@ class LearnedEverything extends React.Component {
     let {geometric, shapes} = this.props;
 
     return (
-      <div className="learned-everything">
+      <div className="learned-everything" ref={el => this.el = el}>
         {showing === 'intro' ? 
           <div className="learned-everything__intro">
             <Circle r={338} />

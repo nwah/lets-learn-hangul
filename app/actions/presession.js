@@ -1,5 +1,5 @@
 import { uniq, random, sample, range, filter, fromPairs, flatten, map } from 'lodash';
-import { browserHistory } from 'react-router';
+import { navigate } from '../config/navigation';
 import { playEffect, play, preload } from '../sound';
 
 export let continueTimer;
@@ -54,7 +54,7 @@ export function completeSession(tree) {
     completed: Date.now(),
   });
 
-  browserHistory.push(`/level/${level.level}/round/${round.round}/headword`);
+  navigate(`/level/${level.level}/round/${round.round}/headword`);
 }
 
 export function submitResponse(tree, response) {

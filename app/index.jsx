@@ -2,15 +2,18 @@ import './vendor/gsap';
 import './styles/index.scss';
 
 import React from 'react';
-import ReactDOM from 'react-dom';
-import { Router, browserHistory } from 'react-router';
-import { Root } from 'baobab-react/wrappers';
+import { createRoot } from 'react-dom/client';
+import { createBrowserRouter } from 'react-router';
+import { RouterProvider } from 'react-router/dom';
+import { root } from 'baobab-react/higher-order';
 
 import { loadUser } from './actions/user';
 import { createRoutes } from './config/routes';
+import { setRouter } from './config/navigation';
 import tree from './config/state';
 
-const routes = createRoutes(tree);
+const router = createBrowserRouter(createRoutes(tree));
+setRouter(router);
 
 // For debugging
 window.tree = tree;
@@ -18,14 +21,9 @@ window.tree = tree;
 // Load saved user data (if there is any)
 loadUser(tree);
 
-ReactDOM.render(
-  <Root tree={tree}>
-    <Router history={browserHistory}>
-      {routes}
-    </Router>
-  </Root>,
-  document.getElementById('mount')
-);
+const Root = root(tree, () => <RouterProvider router={router} />);
+
+createRoot(document.getElementById('mount')).render(<Root />);
 
 // Turn on hover for non-touch
 let hasTouch = 'ontouchstart' in window;

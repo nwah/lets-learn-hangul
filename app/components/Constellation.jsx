@@ -1,7 +1,7 @@
 import React from 'react';
 import { map, mapValues, sample, random } from 'lodash';
 import GeometricJamo from './GeometricJamo';
-import { branch } from 'baobab-react/higher-order';
+import { branch } from '../utils/branch';
 import Circle from './Circle';
 
 const jamos = (

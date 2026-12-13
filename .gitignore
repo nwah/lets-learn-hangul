@@ -38,3 +38,6 @@ jspm_packages
 public
 # Build output
 dist
+
+# Server deploy config (kept local)
+deploy/
