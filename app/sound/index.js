@@ -5,7 +5,7 @@ const basePath = '/audio/';
 
 const cache = {};
 const sprite = new Howl({
-  urls: [`${basePath}sprite.mp3`],
+  src: [`${basePath}sprite.mp3`],
   volume: 0.4,
   sprite: {
     wrong: [50, 610],
@@ -38,7 +38,7 @@ export function isPlaying(file) {
 export function preload(file, autoplay = false) {
   if (isArray(file)) return file.map(preload);
   cache[file] = new Howl({
-    urls: [`${basePath}${file}`],
+    src: [`${basePath}${file}`],
     autoplay: autoplay === true,
     onplay: () => cache[file].isPlaying = true,
     onend: () => cache[file].isPlaying = false,

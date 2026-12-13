@@ -1,4 +1,4 @@
-module.exports = [
+export default [
   {
     level: 1,
     name: "Let’s eat!",
@@ -819,7 +819,7 @@ So ㄱ&nbsp;ㄴ&nbsp;=&nbsp;ㅇ&nbsp;ㄴ and
             Let’s see this phenomenon in action!
           `
         },
-        words: ["막내", "적립", "생리", "악마", "박물관", "빅맥", "속눈섭", "식량", "정리", "석류", "식물", "정력"] /* 색맹 */
+        words: ["막내", "적립", "생리", "악마", "박물관", "빅맥", "속눈썹", "식량", "정리", "석류", "식물", "정력"] /* 색맹 */
       },
       {
         round: 4,

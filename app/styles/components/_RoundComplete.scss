@@ -1,3 +1,5 @@
+@use "../common/radial";
+@use "../common/shared" as *;
 .round__complete {
   @extend .radial;
   width: 1000px;

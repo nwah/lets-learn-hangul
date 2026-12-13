@@ -390,4 +390,11 @@ return {
 
 })();
 
-module.exports = hangul;
+export default hangul;
+export const {
+  jamo, initials, medials, finals,
+  isHangul, isSyllable, isJamo, isInitial, isMedial, isFinal,
+  getInitial, getMedial, getFinal,
+  decompose, compose, composeDoubleJamo, decomposeDoubleJamo,
+  isIotizedVowel,
+} = hangul;

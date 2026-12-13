@@ -1,3 +1,5 @@
+@use "../common/radial";
+@use "../common/shared" as *;
 .learned-everything {
   @extend .radial;
 

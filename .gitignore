@@ -36,3 +36,8 @@ jspm_packages
 # Temporary & Built files
 .tmp
 public
+# Build output
+dist
+
+# Server deploy config (kept local)
+deploy/

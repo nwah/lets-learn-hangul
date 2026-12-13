@@ -1,3 +1,5 @@
+@use "../common/radial";
+@use "../common/shared" as *;
 .round__intro {
   @extend .radial;
   margin-top: 1rem;

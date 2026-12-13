@@ -1,3 +1,5 @@
+@use "../common/radial";
+@use "../common/shared" as *;
 .round__prelearn {
   @extend .radial;
 
@@ -72,7 +74,8 @@
       }
     }
 
-    .can-hover &:hover {
+    .can-hover &:hover,
+    &.typing {
       transform: scale(1.05);
     }
 
