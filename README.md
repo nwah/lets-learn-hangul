@@ -1,5 +1,5 @@
 # letslearnhangul.com
-Circa 2016 source code for letslearnhangul.com
+Source code for letslearnhangul.com. Originally written circa 2016.
 
 The site is fully static: it's built with [Vite](https://vite.dev) into `dist/`,
 which can be uploaded to any static host.
