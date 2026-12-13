@@ -1,11 +1,11 @@
 import { defineConfig } from 'vite';
 import autoprefixer from 'autoprefixer';
 
-import courseData from './app/data/course';
-import shapesData from './app/data/shapes';
-import jamosData from './app/data/jamos';
-import geometricData from './app/data/geometric';
-import wordsData from './app/data/words';
+import courseData from './app/data/course.js';
+import shapesData from './app/data/shapes.js';
+import jamosData from './app/data/jamos.js';
+import geometricData from './app/data/geometric.js';
+import wordsData from './app/data/words.js';
 
 // Split each text block into pages on lines of dashes ("---").
 function processText(textSet) {
