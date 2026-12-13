@@ -1,72 +1,38 @@
-@import "common/measurements";
-@import "common/media-queries";
-@import "common/colors";
-@import "common/data-uris";
+@use "common/base";
+@use "common/animation";
+@use "common/elements";
+@use "common/button";
+@use "common/bubble";
+@use "common/radial";
 
-// Sound by Marek Polakovic from the Noun Project
-// https://thenounproject.com/search/?q=sound&i=120755
-
-* {
-  box-sizing: border-box;
-}
-
-html {
-  font-size: 36px;
-  background: $butter;
-
-  @include phone {
-    font-size: 27px;
-  }
-}
-
-body {
-  background: $butter;
-  color: $black;
-  font-family: "ff-enzo-web", "나눔고딕", NanumGothic, NanumGothicOTF, "hiragino kaku gothic pro", Dotum, sans-serif;
-  font-size: 24px;
-  line-height: 36px;
-  font-weight: 600;
-
-  @include phone {
-    font-size: 18px;
-    line-height: 27px;
-  }
-}
-
-@import "common/animation";
-@import "common/elements";
-@import "common/button";
-@import "common/bubble";
-@import "common/radial";
-
-@import "components/Circle";
-@import "components/Tooltip";
-@import "components/BigSyllable";
-@import "components/BigText";
-@import "components/BigJamo";
-@import "components/JamoTable";
-@import "components/SoundButton";
-@import "components/YouAreHere";
-@import "components/Logo";
-@import "components/Constellation";
-@import "components/Confetti";
-@import "components/CourseIndex";
-@import "components/App";
-@import "components/Landing";
-@import "components/ReturnVisit";
-@import "components/Level";
-@import "components/LevelIntro";
-@import "components/LevelComplete";
-@import "components/RoundIntro";
-@import "components/RoundLetters";
-@import "components/RoundLetter";
-@import "components/RoundHeadword";
-@import "components/RoundPreLearn";
-@import "components/RoundReady";
-@import "components/RoundLearn";
-@import "components/LearnResponseForm";
-@import "components/RoundComplete";
-@import "components/LearnedEmAll";
-@import "components/LearnedEverything";
-@import "components/NowWhat";
-@import "components/Credits";
+@use "components/Circle";
+@use "components/Tooltip";
+@use "components/BigSyllable";
+@use "components/BigText";
+@use "components/BigJamo";
+@use "components/JamoTable";
+@use "components/SoundButton";
+@use "components/YouAreHere";
+@use "components/Logo";
+@use "components/Constellation";
+@use "components/Confetti";
+@use "components/CourseIndex";
+@use "components/App";
+@use "components/Landing";
+@use "components/ReturnVisit";
+@use "components/Level";
+@use "components/LevelIntro";
+@use "components/LevelComplete";
+@use "components/RoundIntro";
+@use "components/RoundLetters";
+@use "components/RoundLetter";
+@use "components/RoundHeadword";
+@use "components/RoundPreLearn";
+@use "components/RoundReady";
+@use "components/RoundLearn";
+@use "components/LearnResponseForm";
+@use "components/RoundComplete";
+@use "components/LearnedEmAll";
+@use "components/LearnedEverything";
+@use "components/NowWhat";
+@use "components/Credits";

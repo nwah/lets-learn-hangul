@@ -1,3 +1,5 @@
+@use "../common/radial";
+@use "../common/shared" as *;
 .logo {
   @extend .radial;
   position: absolute;

@@ -1,3 +1,5 @@
+@use "sass:string";
+
 $bp-xs-max: 340px;
 $bp-phone-max: 600px;
 $bp-tablet-max: 900px;
@@ -23,25 +25,25 @@ $mq-tablet-above: "screen and (min-width: #{$bp-tablet-min})";
 $mq-desktop-above: "screen and (min-width: #{$bp-desktop-min})";
 
 @mixin phone {
-  @media #{unquote($mq-phone-below)} {
+  @media #{string.unquote($mq-phone-below)} {
     @content;
   }
 }
 
 @mixin phone-and-tablet {
-  @media #{unquote($mq-tablet-below)} {
+  @media #{string.unquote($mq-tablet-below)} {
     @content;
   }
 }
 
 @mixin tablet {
-  @media #{unquote($mq-tablet-only)} {
+  @media #{string.unquote($mq-tablet-only)} {
     @content;
   }
 }
 
 @mixin tablet-and-desktop {
-  @media #{unquote($mq-tablet-above)} {
+  @media #{string.unquote($mq-tablet-above)} {
     @content;
   }
 }
@@ -53,7 +55,7 @@ $mq-desktop-above: "screen and (min-width: #{$bp-desktop-min})";
 }
 
 @mixin desktop {
-  @media #{unquote($mq-desktop-above)} {
+  @media #{string.unquote($mq-desktop-above)} {
     @content;
   }
 }

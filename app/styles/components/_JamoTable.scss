@@ -1,3 +1,4 @@
+@use "../common/shared" as *;
 @keyframes scale-in {
   0% {
     transform: scale(0);

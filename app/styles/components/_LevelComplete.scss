@@ -1,3 +1,5 @@
+@use "../common/radial";
+@use "../common/shared" as *;
 .level__complete {
   @extend .radial;
   margin-top: 1rem;
