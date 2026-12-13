@@ -1039,24 +1039,6 @@ export default [
     },
   },
   {
-    word: "한복",
-    translation: "Hanbok (Korean traditional dress)",
-    image: {
-      url: "",
-      source: {
-        description: "",
-        url: "",
-      },
-    },
-    audio: {
-      url: "words/hanbok.mp3",
-      source: {
-        description: "",
-        url: "",
-      },
-    },
-  },
-  {
     word: "호주",
     translation: "Australia",
     image: {
@@ -3460,7 +3442,7 @@ export default [
     romanizations: [""],
     translation: "It’s tasty",
     audio: {
-      url: "words/masisseoyeo.mp3",
+      url: "words/masisseoyo.mp3",
     },
   },
   {
